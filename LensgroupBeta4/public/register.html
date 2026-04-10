@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Registro | Lens Group</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .auth-card {
+            background: #fff;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+        .logo {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #1a1a1a;
+        }
+        .logo span {
+            color: #2cb5a9;
+        }
+        h2 {
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+            color: #333;
+        }
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #555;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: #2cb5a9;
+            box-shadow: 0 0 0 3px rgba(44,181,169,0.1);
+        }
+        button {
+            background: #2cb5a9;
+            color: white;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #239b8f;
+        }
+        .error {
+            color: #e74c3c;
+            margin-top: 12px;
+            font-size: 0.9rem;
+        }
+        .success {
+            color: #10b981;
+            margin-top: 12px;
+            font-size: 0.9rem;
+        }
+        .auth-footer {
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+        .auth-footer a {
+            color: #2cb5a9;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .auth-footer a:hover {
+            text-decoration: underline;
+        }
+        .loading {
+            display: none;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: #2cb5a9;
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-card">
+        <div class="logo">LENS<span>GROUP</span></div>
+        <h2>Crear Cuenta</h2>
+        <form id="register-form">
+            <div class="form-group">
+                <label>Nombre completo</label>
+                <input type="text" id="name" required autocomplete="name">
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="email" required autocomplete="email">
+            </div>
+            <div class="form-group">
+                <label>Contraseña</label>
+                <input type="password" id="password" required autocomplete="new-password">
+                <small style="display: block; margin-top: 5px; color: #666;">Mínimo 6 caracteres</small>
+            </div>
+            <button type="submit">Registrarse</button>
+            <div id="error-message" class="error"></div>
+            <div id="success-message" class="success"></div>
+            <div id="loading" class="loading">Creando cuenta...</div>
+        </form>
+        <div class="auth-footer">
+            ¿Ya tienes cuenta? <a href="login.html">Inicia sesión</a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        // Configuración de Supabase (misma que en app.js)
+        const SUPABASE_URL = 'https://hxxnkqtyhxukobpycqci.supabase.co';
+        const SUPABASE_KEY = 'sb_publishable_8bOiKWpTHXaYYKWKfT4M-A_-q0xLmP3';
+        const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        const form = document.getElementById('register-form');
+        const errorDiv = document.getElementById('error-message');
+        const successDiv = document.getElementById('success-message');
+        const loadingDiv = document.getElementById('loading');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+
+            // Resetear mensajes
+            errorDiv.textContent = '';
+            successDiv.textContent = '';
+            loadingDiv.style.display = 'block';
+
+            // Registrar usuario en Supabase Auth
+            const { data, error } = await supabase.auth.signUp({
+                email,
+                password,
+                options: {
+                    data: { name: name }  // Guardar nombre en metadatos
+                }
+            });
+
+            loadingDiv.style.display = 'none';
+
+            if (error) {
+                errorDiv.textContent = error.message;
+                console.error('Signup error:', error);
+            } else if (data.user) {
+                // El trigger SQL ya debe haber creado el perfil automáticamente.
+                // Actualizar el nombre en la tabla profiles (por si no lo hizo el trigger)
+                const { error: profileError } = await supabase
+                    .from('profiles')
+                    .update({ name: name })
+                    .eq('id', data.user.id);
+                
+                if (profileError) console.warn('Error updating profile:', profileError);
+                
+                successDiv.textContent = '✅ Cuenta creada exitosamente. Redirigiendo al inicio de sesión...';
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 2000);
+            }
+        });
+    </script>
+</body>
+</html>

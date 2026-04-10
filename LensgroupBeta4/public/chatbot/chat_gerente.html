@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lens Trujillo - Panel de Gerencia</title>
+    <link rel="stylesheet" href="css/chatbot.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="admin-chat">
+    <div class="chat-container">
+        <header>
+            <div class="logo">Lens Trujillo</div>
+            <div class="status">Modo Analítico Activo</div>
+        </header>
+        <div id="chat-messages" class="chat-messages">
+            <div class="message bot">
+                <span class="admin-badge">SISTEMA DE GERENCIA</span><br>
+                Bienvenido al Panel de Gerencia de **Lens Trujillo**. 📊<br>
+                Puedo ayudarte con:<br>
+                - Análisis de ventas mensuales.<br>
+                - Precios al por mayor y cotizaciones.<br>
+                - Reporte de clientes y marcas más vendidas.<br>
+                ¿Qué información necesitas consultar hoy?
+            </div>
+        </div>
+        <div class="chat-input">
+            <input type="text" id="user-input" placeholder="Consultar ventas, precios mayoristas o reportes..." autocomplete="off">
+            <button id="send-btn">Consultar</button>
+        </div>
+    </div>
+
+    <script src="js/chat_gerente.js"></script>
+</body>
+</html>

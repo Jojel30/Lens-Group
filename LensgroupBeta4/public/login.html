@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Iniciar Sesión | Lens Group</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .auth-card {
+            background: #fff;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+        .logo {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #1a1a1a;
+        }
+        .logo span {
+            color: #2cb5a9;
+        }
+        h2 {
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+            color: #333;
+        }
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #555;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: #2cb5a9;
+            box-shadow: 0 0 0 3px rgba(44,181,169,0.1);
+        }
+        button {
+            background: #2cb5a9;
+            color: white;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #239b8f;
+        }
+        button:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+        }
+        .error {
+            color: #e74c3c;
+            margin-top: 12px;
+            font-size: 0.9rem;
+        }
+        .auth-footer {
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+        .auth-footer a {
+            color: #2cb5a9;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .auth-footer a:hover {
+            text-decoration: underline;
+        }
+        .loading {
+            display: none;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: #2cb5a9;
+        }
+        .btn-volver {
+            display: inline-block;
+            margin-top: 20px;
+            background: transparent;
+            color: #666;
+            font-size: 0.9rem;
+            text-decoration: none;
+            border: 1px solid #ddd;
+            padding: 8px 16px;
+            border-radius: 30px;
+            transition: 0.3s;
+        }
+        .btn-volver:hover {
+            border-color: #2cb5a9;
+            color: #2cb5a9;
+            background: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-card">
+        <div class="logo">LENS<span>GROUP</span></div>
+        <h2>Iniciar Sesión</h2>
+        <form id="login-form">
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="email" required autocomplete="email">
+            </div>
+            <div class="form-group">
+                <label>Contraseña</label>
+                <input type="password" id="password" required autocomplete="current-password">
+            </div>
+            <button type="submit" id="submit-btn">Ingresar</button>
+            <div id="error-message" class="error"></div>
+            <div id="loading" class="loading">Verificando credenciales...</div>
+        </form>
+        <div class="auth-footer">
+            ¿No tienes cuenta? <a href="register.html">Regístrate aquí</a>
+        </div>
+        <a href="index.html" class="btn-volver">← Volver al catálogo</a>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        // Configuración de Supabase (usamos un nombre único para evitar conflictos)
+        const SUPABASE_URL = 'https://hxxnkqtyhxukobpycqci.supabase.co';
+        const SUPABASE_KEY = 'sb_publishable_8bOiKWpTHXaYYKWKfT4M-A_-q0xLmP3';
+        const supabaseAuth = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        const form = document.getElementById('login-form');
+        const submitBtn = document.getElementById('submit-btn');
+        const errorDiv = document.getElementById('error-message');
+        const loadingDiv = document.getElementById('loading');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+
+            errorDiv.textContent = '';
+            loadingDiv.style.display = 'block';
+            submitBtn.disabled = true;
+
+            const { data, error } = await supabaseAuth.auth.signInWithPassword({
+                email,
+                password
+            });
+
+            loadingDiv.style.display = 'none';
+            submitBtn.disabled = false;
+
+            if (error) {
+                errorDiv.textContent = error.message === 'Invalid login credentials'
+                    ? 'Credenciales incorrectas. Verifica tu email y contraseña.'
+                    : error.message;
+                console.error('Login error:', error);
+            } else {
+                const redirectTo = new URLSearchParams(window.location.search).get('redirect') || 'index.html';
+                console.log('Login exitoso, redirigiendo a:', redirectTo);
+                window.location.href = redirectTo;
+            }
+        });
+    </script>
+</body>
+</html>

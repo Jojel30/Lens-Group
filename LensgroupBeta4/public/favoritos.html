@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Favoritos | Lens Group</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* Estilos específicos para favoritos.html */
+        .btn-retroceder {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--dark-color, #1a1a1a);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: background 0.3s;
+        }
+        .btn-retroceder:hover {
+            background: var(--primary-color, #2cb5a9);
+        }
+        .catalogo-wrapper {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .catalogo-header {
+            margin-bottom: 30px;
+        }
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        /* Reutilizar estilos del catálogo principal (pueden venir de style.css) */
+        .catalogo {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        /* Skeleton loader */
+        .skeleton-card {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+            border-radius: 12px;
+            min-height: 300px;
+        }
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* Ajustes para móviles */
+        @media (max-width: 768px) {
+            .catalogo {
+                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <div class="logo-container">
+                <a href="index.html" style="text-decoration: none;"><h1 class="logo">LENS<span>GROUP</span></h1></a>
+                <span class="badge-trujillo">Trujillo</span>
+            </div>
+            <nav class="nav-principal">
+                <ul class="nav-links-texto">
+                    <li><a href="index.html" class="active">HOMBRES</a></li>
+                    <li><a href="index.html">MUJERES</a></li>
+                    <li><a href="index.html">NIÑOS</a></li>
+                </ul>
+
+                <ul class="nav-herramientas">
+                    <li class="nav-item-container">
+                        <a href="#" class="nav-icon-box" id="btn-buscar">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                            <span>Buscar</span>
+                        </a>
+                        <div id="mega-menu" class="mega-menu-oculto">
+                            <div class="mega-search-bar">
+                                <input type="text" id="input-buscador" placeholder="BUSCAR POR...">
+                                <button id="btn-ir-buscar">Ir</button>
+                            </div>
+                            <div class="mega-categorias">
+                                <div class="col-mega">
+                                    <h4>Catálogo</h4>
+                                    <a href="index.html" class="link-mega" data-cat="todos">Ver todas las monturas</a>
+                                    <a href="index.html" class="link-mega" data-cat="sol">De sol</a>
+                                    <a href="index.html" class="link-mega" data-cat="oftalmicos">Oftálmicos</a>
+                                </div>
+                                <div class="col-mega">
+                                    <h4>Forma de montura</h4>
+                                    <a href="index.html" class="link-mega" data-forma="aviador">Aviador</a>
+                                    <a href="index.html" class="link-mega" data-forma="cuadrado">Cuadrados</a>
+                                    <a href="index.html" class="link-mega" data-forma="redondo">Redondos</a>
+                                </div>
+                                <div class="col-mega">
+                                    <h4>Tipo de rostro</h4>
+                                    <a href="#">Ovalado</a>
+                                    <a href="#">Diamante</a>
+                                </div>
+                                <div class="col-mega">
+                                    <h4>Material</h4>
+                                    <a href="#">Acetato</a>
+                                    <a href="#">Metal</a>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    
+                    <li>
+                        <a href="favoritos.html" class="nav-icon-box" id="btn-ver-favoritos">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                            <span>Favoritos (<b id="contador-favs">0</b>)</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-icon-box">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                            <span>Ayuda</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="carrito.html" class="nav-icon-box cart-icon-box" id="btn-ir-carrito-pagina">
+                            <div class="cart-badge-container">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                                <span class="cart-badge-number" id="contador-carrito-nav">0</span>
+                            </div>
+                            <span>Carrito</span>
+                        </a>
+                    </li>
+
+                    <!-- Menú de usuario (autenticación) -->
+                    <li class="user-menu-container">
+                        <a href="#" class="nav-icon-box" id="user-menu-btn">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                            <span id="user-name">Mi cuenta</span>
+                        </a>
+                        <div id="user-dropdown" class="user-dropdown" style="display: none;">
+                            <a href="#" id="logout-link">Cerrar sesión</a>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="catalogo-wrapper">
+        <div class="catalogo-header">
+            <h2 class="section-title">Tus Monturas Favoritas</h2>
+            <p class="subtitle">Aquí están los modelos que guardaste para comprar después.</p>
+            <a href="index.html" class="btn-retroceder">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                Volver al Catálogo
+            </a>
+        </div>
+
+        <div id="catalogo-dinamico" class="catalogo">
+            <!-- Los productos favoritos se renderizan aquí desde app.js -->
+        </div>
+    </main>
+
+    <!-- Modales compartidos con el resto del sitio -->
+    <div id="vto-modal" class="modal-oculto">
+        <div class="modal-contenido">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <h3>Espejo Virtual <span>AR</span></h3>
+                    <div class="status-dot"></div>
+                </div>
+                <button id="cerrar-modal">✖</button>
+            </div>
+            <div class="vto-layout">
+                <div id="camera-container">
+                    <div class="vto-loading">Iniciando cámara y rastreo facial...</div>
+                    <video id="webcam" autoplay playsinline></video>
+                    <canvas id="overlay"></canvas>
+                </div>
+                <div class="vto-sidebar">
+                    <h4 id="vto-modelo-titulo">Modelo Actual</h4>
+                    <p id="vto-modelo-precio" class="precio-destacado">S/ 0.00</p>
+                    <div id="vto-feedback" style="display: none; color: #e74c3c; margin-bottom: 10px;">
+                        ⚠️ No se detecta rostro. Asegúrate de estar bien iluminado.
+                    </div>
+                    <div class="vto-actions">
+                        <button id="btn-tomar-foto" class="btn-secundario">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+                            Tomar Foto
+                        </button>
+                        <button class="btn-primario" id="btn-add-cart">Añadir al Carrito</button>
+                        <button class="btn-comprar">Comprar Directamente</button>
+                    </div>
+                    <div id="model-selector">
+                        <p>Ver otros modelos:</p>
+                        <div id="botones-cambio-rapido"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="carrito-modal" class="modal-oculto">
+        <div class="modal-carrito-contenido">
+            <div class="carrito-header">
+                <h3 id="titulo-ventana-carrito">Tu Pedido</h3>
+                <button id="cerrar-carrito">✖</button>
+            </div>
+            <div id="vista-lista-carrito">
+                <div id="lista-carrito"></div>
+                <div class="carrito-footer">
+                    <div class="total-row">
+                        <span>Total:</span>
+                        <span id="carrito-total">S/ 0.00</span>
+                    </div>
+                    <button id="btn-procesar-pago" class="btn-comprar" style="width: 100%;">Proceder al Pago</button>
+                </div>
+            </div>
+            <div id="vista-checkout" style="display: none;">
+                <form id="form-checkout">
+                    <div class="form-group"><label>Nombre Completo</label><input type="text" id="chk-nombre" required></div>
+                    <div class="form-group"><label>DNI / CE</label><input type="text" id="chk-dni" required></div>
+                    <div class="form-group"><label>Celular</label><input type="tel" id="chk-celular" required></div>
+                    <div class="form-group">
+                        <label>Distrito de Envío</label>
+                        <select id="chk-distrito" required>
+                            <option value="">Selecciona tu distrito...</option>
+                            <option value="trujillo">Trujillo Centro</option>
+                            <option value="el_porvenir">El Porvenir</option>
+                            <option value="huanchaco">Huanchaco</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label>Dirección Exacta</label><input type="text" id="chk-direccion" required></div>
+                    <div class="checkout-actions">
+                        <button type="button" id="btn-volver-carrito" class="btn-secundario">Volver</button>
+                        <button type="submit" id="btn-finalizar-compra" class="btn-primario">Confirmar Compra</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-detalles" class="modal-detalles" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 2000; display: flex; justify-content: center; align-items: center; opacity: 0; pointer-events: none; transition: 0.3s;">
+        <div style="background: #fff; width: 90%; max-width: 500px; border-radius: 16px; overflow: hidden; position: relative; box-shadow: 0 20px 40px rgba(0,0,0,0.2);">
+            <button id="cerrar-detalles" style="position: absolute; top: 15px; right: 15px; background: #fff; border: none; font-size: 1.2rem; cursor: pointer; width: 30px; height: 30px; border-radius: 50%; box-shadow: 0 2px 5px rgba(0,0,0,0.1); display: flex; justify-content: center; align-items: center; z-index: 10;">✖</button>
+            <div style="background: #f8fafc; padding: 40px 20px; text-align: center; border-bottom: 1px solid #e5e7eb;">
+                <img id="detalles-img" src="" alt="Producto" style="max-width: 100%; height: 180px; object-fit: contain;">
+            </div>
+            <div style="padding: 25px;">
+                <span id="detalles-categoria" style="background: #e2e8f0; color: #475569; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 700;"></span>
+                <h2 id="detalles-titulo" style="margin: 12px 0 8px; font-size: 1.4rem;"></h2>
+                <p id="detalles-precio" style="font-size: 1.4rem; color: var(--primary-color); font-weight: 700;"></p>
+                <p id="detalles-descripcion" style="font-size: 0.95rem; color: #4b5563; line-height: 1.5; margin-bottom: 20px;"></p>
+                <div id="reseñas-container" style="margin-bottom: 20px;"></div>
+                <div id="formulario-reseña"></div>
+                <button id="btn-detalles-comprar" style="width: 100%; background: var(--dark-color); color: #fff; border: none; padding: 14px; border-radius: 8px; font-weight: 700; cursor: pointer;">Añadir al Carrito</button>
+                <div id="productos-relacionados" style="margin-top: 20px;">
+                    <h4>Productos relacionados</h4>
+                    <div class="relacionados-grid" style="display: flex; gap: 10px; overflow-x: auto;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="zoom-modal" class="zoom-modal" style="display: none;">
+        <span class="close-zoom">&times;</span>
+        <img class="zoom-img" id="zoom-img" src="">
+    </div>
+
+    <div id="toast-notificacion" class="toast-oculto"><span id="toast-text"></span></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js" crossorigin="anonymous"></script>
+    <script src="js/probador_virtual.js"></script>
+
+    <style>
+        /* Estilos para modales y dropdowns (complementan style.css) */
+        .user-menu-container { position: relative; }
+        .user-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            min-width: 150px;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .user-dropdown a {
+            display: block;
+            padding: 10px 15px;
+            color: #333;
+            text-decoration: none;
+        }
+        .user-dropdown a:hover {
+            background: #f5f5f5;
+        }
+        .zoom-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .zoom-img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+        }
+        .close-zoom {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            color: #fff;
+            font-size: 40px;
+            cursor: pointer;
+        }
+        .relacionados-grid .producto-relacionado {
+            min-width: 100px;
+            text-align: center;
+            cursor: pointer;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 8px;
+        }
+        .relacionados-grid .producto-relacionado img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+        }
+        .review-item {
+            border-bottom: 1px solid #eee;
+            padding: 10px 0;
+        }
+        .review-form {
+            margin-top: 15px;
+        }
+        .review-form select, .review-form textarea {
+            width: 100%;
+            margin-bottom: 8px;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+    </style>
+</body>
+</html>

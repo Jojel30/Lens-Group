@@ -1,0 +1,348 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Lens Group Trujillo - Lentes de sol y oftÃ¡lmicos con espejo virtual. EnvÃ­os a todo PerÃº.">
+    <meta name="keywords" content="lentes, gafas, sol, oftÃ¡lmicos, Trujillo, espejo virtual">
+    <meta property="og:title" content="Lens Group | Lentes con espejo virtual">
+    <meta property="og:description" content="Prueba tus lentes antes de comprar con nuestro espejo virtual.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1574258495973-f010dfbb5371?q=80&w=1000&auto=format&fit=crop">
+    <title>Lens Group | Espejo Virtual y Tienda</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="LensgroupBeta4/public/css/style.css">
+
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <div class="logo-container">
+                <a href="index.html" style="text-decoration: none;"><h1 class="logo">LENS<span>GROUP</span></h1></a>
+                <span class="badge-trujillo">Trujillo</span>
+            </div>
+            <nav class="nav-principal">
+                <ul class="nav-links-texto">
+                    <li><a href="#" data-genero="hombre" class="active">HOMBRES</a></li>
+                    <li><a href="#" data-genero="mujer">MUJERES</a></li>
+                    <li><a href="#" data-genero="niÃ±os">NIÃ‘OS</a></li>
+                </ul>
+
+                <ul class="nav-herramientas">
+                    <li class="nav-item-container">
+                        <a href="#" class="nav-icon-box" id="btn-buscar">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                            <span>Buscar</span>
+                        </a>
+                        <div id="mega-menu" class="mega-menu-oculto">
+                            <div class="mega-search-bar">
+                                <input type="text" id="input-buscador" placeholder="BUSCAR POR...">
+                                <button id="btn-ir-buscar">Ir</button>
+                            </div>
+                            <div class="mega-categorias">
+                                <div class="col-mega">
+                                    <h4>CatÃ¡logo</h4>
+                                    <a href="index.html" class="link-mega" data-cat="todos">Ver todas las monturas</a>
+                                    <a href="index.html" class="link-mega" data-cat="sol">De sol</a>
+                                    <a href="index.html" class="link-mega" data-cat="oftalmicos">OftÃ¡lmicos</a>
+                                </div>
+                                <div class="col-mega">
+                                    <h4>Forma de montura</h4>
+                                    <a href="index.html" class="link-mega" data-forma="aviador">Aviador</a>
+                                    <a href="index.html" class="link-mega" data-forma="cuadrado">Cuadrados</a>
+                                    <a href="index.html" class="link-mega" data-forma="redondo">Redondos</a>
+                                </div>
+                                <div class="col-mega">
+                                    <h4>Tipo de rostro</h4>
+                                    <a href="#">Ovalado</a>
+                                    <a href="#">Diamante</a>
+                                </div>
+                                <div class="col-mega">
+                                    <h4>Material</h4>
+                                    <a href="#">Acetato</a>
+                                    <a href="#">Metal</a>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li>
+                        <a href="LensgroupBeta4/public/favoritos.html" class="nav-icon-box" id="btn-ver-favoritos">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                            <span>Favoritos (<b id="contador-favs">0</b>)</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-icon-box">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                            <span>Ayuda</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="LensgroupBeta4/public/carrito.html" class="nav-icon-box cart-icon-box" id="btn-ir-carrito-pagina">
+                            <div class="cart-badge-container">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                                <span class="cart-badge-number" id="contador-carrito-nav">0</span>
+                            </div>
+                            <span>Carrito</span>
+                        </a>
+                    </li>
+
+                    <!-- MenÃº de usuario -->
+                    <li class="user-menu-container">
+                        <a href="#" class="nav-icon-box" id="user-menu-btn">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                            <span id="user-name">Mi cuenta</span>
+                        </a>
+                        <div id="user-dropdown" class="user-dropdown" style="display: none;">
+                            <a href="#" id="logout-link">Cerrar sesiÃ³n</a>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero con carrusel Swiper -->
+    <section class="hero-section">
+        <div class="swiper hero-swiper">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                    <div class="hero-container">
+                        <div class="hero-text">
+                            <h1>Lentes geniales a un <span>precio justo</span></h1>
+                            <p>Hacemos que tu compra online sea fÃ¡cil, rÃ¡pida y divertida con nuestro espejo virtual.</p>
+                            <div class="hero-buttons">
+                                <button class="btn-hero btn-primario-hero" onclick="activarFiltroInicio('sol')">Ver de Sol</button>
+                                <button class="btn-hero btn-secundario-hero" onclick="activarFiltroInicio('oftalmicos')">OftÃ¡lmicos</button>
+                            </div>
+                        </div>
+                        <div class="hero-image-container">
+                            <img src="https://images.unsplash.com/photo-1574258495973-f010dfbb5371?q=80&w=1000&auto=format&fit=crop" alt="Lens Group">
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="hero-container">
+                        <div class="hero-text">
+                            <h1>Hasta <span>30% OFF</span> en lentes de sol</h1>
+                            <p>PromociÃ³n vÃ¡lida hasta fin de mes. Â¡Aprovecha!</p>
+                            <div class="hero-buttons">
+                                <button class="btn-hero btn-primario-hero" onclick="activarFiltroInicio('sol')">Ver ofertas</button>
+                            </div>
+                        </div>
+                        <div class="hero-image-container">
+                            <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?q=80&w=1000&auto=format&fit=crop" alt="Ofertas">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="swiper-pagination"></div>
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+        </div>
+    </section>
+
+    <!-- Barra de confianza -->
+    <section class="trust-bar">
+        <div class="trust-item">
+            <h3>+ 5,000</h3>
+            <p>CLIENTES FELICES</p>
+        </div>
+        <div class="trust-item">
+            <h3>180 dÃ­as</h3>
+            <p>DE GARANTÃA</p>
+        </div>
+        <div class="trust-item">
+            <h3>14 dÃ­as</h3>
+            <p>PARA DEVOLUCIONES</p>
+        </div>
+        <div class="trust-item">
+            <h3>Trujillo</h3>
+            <p>ENTREGA EN 24 HORAS</p>
+        </div>
+    </section>
+
+    <main class="catalogo-wrapper" id="seccion-catalogo">
+        <div class="catalogo-header">
+            <h2 class="section-title">Nuestra ColecciÃ³n</h2>
+            <p class="subtitle">Explora los modelos disponibles en Lens Group.</p>
+        </div>
+
+        <!-- Filtros rÃ¡pidos (categorÃ­as) -->
+        <div class="filtros-container">
+            <button class="btn-filtro-cat active" data-filtro="todos">Todos</button>
+            <button class="btn-filtro-cat" data-filtro="sol">De Sol</button>
+            <button class="btn-filtro-cat" data-filtro="oftalmicos">OftÃ¡lmicos</button>
+            <select id="filtro-forma" class="select-filtro">
+                <option value="todas">Cualquier forma</option>
+                <option value="aviador">Forma Aviador</option>
+                <option value="cuadrado">Forma Cuadrada</option>
+                <option value="redondo">Forma Redonda</option>
+            </select>
+        </div>
+
+        <!-- Filtros avanzados (precio, gÃ©nero, material, orden) -->
+        <div class="filtros-avanzados">
+            <div class="filtro-precio">
+                <span>Precio:</span>
+                <input type="range" id="precio-min" min="0" max="500" value="0" step="10">
+                <input type="range" id="precio-max" min="0" max="500" value="500" step="10">
+                <span id="precio-rango">S/ 0 - S/ 500</span>
+            </div>
+            <div class="filtro-genero">
+                <span>GÃ©nero:</span>
+                <select id="filtro-genero">
+                    <option value="todos">Todos</option>
+                    <option value="unisex">Unisex</option>
+                    <option value="hombre">Hombre</option>
+                    <option value="mujer">Mujer</option>
+                    <option value="niÃ±os">NiÃ±os</option>
+                </select>
+            </div>
+            <div class="ordenar">
+                <span>Ordenar por:</span>
+                <select id="ordenar-por">
+                    <option value="relevancia">Relevancia</option>
+                    <option value="precio-asc">Precio: menor a mayor</option>
+                    <option value="precio-desc">Precio: mayor a menor</option>
+                    <option value="novedad">Novedad</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="catalogo-dinamico" class="catalogo">
+            <!-- Productos se cargan aquÃ­ -->
+        </div>
+    </main>
+
+    <!-- MODALES COMPARTIDOS -->
+    <!-- VTO Modal -->
+    <div id="vto-modal" class="modal-oculto">
+        <div class="modal-contenido">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <h3>Espejo Virtual <span>AR</span></h3>
+                    <div class="status-dot"></div>
+                </div>
+                <button id="cerrar-modal">âœ–</button>
+            </div>
+            <div class="vto-layout">
+                <div id="camera-container">
+                    <div class="vto-loading">Iniciando cÃ¡mara y rastreo facial...</div>
+                    <video id="webcam" autoplay playsinline></video>
+                    <canvas id="overlay"></canvas>
+                </div>
+                <div class="vto-sidebar">
+                    <h4 id="vto-modelo-titulo">Modelo Actual</h4>
+                    <p id="vto-modelo-precio" class="precio-destacado">S/ 0.00</p>
+                    <div id="vto-feedback" style="display: none; color: #e74c3c; margin-bottom: 10px;">
+                        âš ï¸ No se detecta rostro. AsegÃºrate de estar bien iluminado.
+                    </div>
+                    <div class="vto-actions">
+                        <button id="btn-tomar-foto" class="btn-secundario">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+                            Tomar Foto
+                        </button>
+                        <button class="btn-primario" id="btn-add-cart">AÃ±adir al Carrito</button>
+                        <button class="btn-comprar">Comprar Directamente</button>
+                    </div>
+                    <div id="model-selector">
+                        <p>Ver otros modelos:</p>
+                        <div id="botones-cambio-rapido"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Carrito Modal -->
+    <div id="carrito-modal" class="modal-oculto">
+        <div class="modal-carrito-contenido">
+            <div class="carrito-header">
+                <h3 id="titulo-ventana-carrito">Tu Pedido</h3>
+                <button id="cerrar-carrito">âœ–</button>
+            </div>
+            <div id="vista-lista-carrito">
+                <div id="lista-carrito"></div>
+                <div class="carrito-footer">
+                    <div class="total-row">
+                        <span>Total:</span>
+                        <span id="carrito-total">S/ 0.00</span>
+                    </div>
+                    <button id="btn-procesar-pago" class="btn-comprar" style="width: 100%;">Proceder al Pago</button>
+                </div>
+            </div>
+            <div id="vista-checkout" style="display: none;">
+                <form id="form-checkout">
+                    <div class="form-group"><label>Nombre Completo</label><input type="text" id="chk-nombre" required></div>
+                    <div class="form-group"><label>DNI / CE</label><input type="text" id="chk-dni" required></div>
+                    <div class="form-group"><label>Celular</label><input type="tel" id="chk-celular" required></div>
+                    <div class="form-group">
+                        <label>Distrito de EnvÃ­o</label>
+                        <select id="chk-distrito" required>
+                            <option value="">Selecciona tu distrito...</option>
+                            <option value="trujillo">Trujillo Centro</option>
+                            <option value="el_porvenir">El Porvenir</option>
+                            <option value="huanchaco">Huanchaco</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label>DirecciÃ³n Exacta</label><input type="text" id="chk-direccion" required></div>
+                    <div class="checkout-actions">
+                        <button type="button" id="btn-volver-carrito" class="btn-secundario">Volver</button>
+                        <button type="submit" id="btn-finalizar-compra" class="btn-primario">Confirmar Compra</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Detalles -->
+    <div id="modal-detalles" class="modal-detalles">
+    <div>
+        <button id="cerrar-detalles" class="close-btn">âœ–</button>
+        <div class="detalles-img-container">
+            <img id="detalles-img" src="" alt="Producto">
+        </div>
+        <div class="detalles-content">
+            <span id="detalles-categoria" class="detalles-categoria"></span>
+            <h2 id="detalles-titulo" class="detalles-titulo"></h2>
+            <p id="detalles-precio" class="detalles-precio"></p>
+            <p id="detalles-descripcion" class="detalles-descripcion"></p>
+            <div id="reseÃ±as-container"></div>
+            <div id="formulario-reseÃ±a"></div>
+            <button id="btn-detalles-comprar" class="btn-primario">AÃ±adir al Carrito</button>
+            <div id="productos-relacionados">
+                <h4>Productos relacionados</h4>
+                <div class="relacionados-grid"></div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+
+    <!-- Modal Zoom -->
+    <div id="zoom-modal" class="zoom-modal" style="display: none;">
+        <span class="close-zoom">&times;</span>
+        <img class="zoom-img" id="zoom-img" src="">
+    </div>
+
+    <div id="toast-notificacion" class="toast-oculto"><span id="toast-text"></span></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js" crossorigin="anonymous"></script>
+    <script src="LensgroupBeta4/public/js/probador_virtual.js"></script>
+
+    <!-- Chatbot Widget Integration (Lens Group) -->
+    <link rel="stylesheet" href="LensgroupBeta4/public/chatbot/css/widget.css">
+    <script src="LensgroupBeta4/public/chatbot/js/widget.js" defer></script>
+</body>
+</html>
